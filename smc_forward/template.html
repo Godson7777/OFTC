@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMC Forward Test XAUUSD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e14; --bg2:#111621; --panel:#151b28; --panel2:#1a2232; --line:#253048; --line2:#2f3b57;
+  --tx:#e6ebf5; --tx2:#a9b4c8; --tx3:#6f7c94; --gold:#f2c14e; --gold2:#ffdd85;
+  --up:#26a69a; --dn:#ef5350; --tp:#26a69a; --sl:#ef5350; --accent:#7aa2ff;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+code{background:#1d2536;border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--gold2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+nav.top .brand{font-weight:800;color:var(--gold);margin-right:14px;letter-spacing:.3px}
+nav.top a{color:var(--tx2);text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:8px}
+nav.top a:hover{background:var(--panel);color:var(--tx)}
+header.hero{padding:64px 0 36px;background:radial-gradient(1200px 400px at 15% -10%,rgba(242,193,78,.16),transparent 60%),radial-gradient(900px 400px at 95% 0%,rgba(122,162,255,.12),transparent 60%)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);background:rgba(242,193,78,.08);border:1px solid rgba(242,193,78,.25);padding:5px 12px;border-radius:999px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:18px 0 14px;font-weight:800;letter-spacing:-1px}
+h1 span{background:linear-gradient(90deg,var(--gold),#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--tx2);max-width:860px}
+h2{font-size:28px;margin:0 0 6px;letter-spacing:-.4px}
+h3{font-size:18px;margin:0 0 8px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sub{color:var(--tx2);margin:0 0 26px;max-width:900px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:28px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--tx3);text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+.kpi .v{font-size:26px;font-weight:800;font-family:var(--mono);margin-top:2px}
+.kpi .s{font-size:12.5px;color:var(--tx2)}
+.pos{color:var(--up)} .neg{color:var(--dn)}
+.callout{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg2));border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px;margin:18px 0;color:var(--tx2)}
+.callout b{color:var(--tx)}
+.callout.red{border-left-color:var(--dn)} .callout.blue{border-left-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3 .tag{font-family:var(--mono);font-size:12px;color:var(--bg);background:var(--gold);border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px}
+.card p{margin:6px 0;color:var(--tx2);font-size:14.2px}
+.card .when{margin-top:10px;font-size:13px;background:#10151f;border:1px dashed var(--line2);border-radius:10px;padding:8px 10px;color:var(--tx2)}
+.card .when b{color:var(--gold2)}
+ol.rules{padding-left:20px;margin:8px 0} ol.rules li{margin:5px 0;color:var(--tx2)} ol.rules li b{color:var(--tx)}
+.model{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;overflow:hidden}
+.model:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--mc)}
+.model .hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.badge{font-family:var(--mono);font-weight:700;font-size:15px;color:#0b0e14;background:var(--mc);border-radius:9px;min-width:46px;text-align:center;padding:5px 8px}
+.model .nm{font-weight:700;font-size:16.5px;line-height:1.25}
+.model .al{font-size:12.5px;color:var(--tx3)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.pill{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--tx2)}
+.pill.rev{color:#ffb3c1;border-color:#5a2a37} .pill.con{color:#9be7c4;border-color:#1f4d3e}
+.pill.good{color:#9be7c4} .pill.mid{color:#ffd98a} .pill.bad{color:#ff9d9d}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0 10px}
+.steps li{counter-increment:s;position:relative;padding-left:28px;margin:5px 0;font-size:13.8px;color:var(--tx2)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2);font-size:11px;display:grid;place-items:center;color:var(--tx)}
+.esl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.2px;background:#10151f;border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+.esl dt{font-weight:700} .esl dd{margin:0;color:var(--tx2)}
+.esl .e{color:var(--accent)} .esl .s{color:var(--sl)} .esl .t{color:var(--tp)}
+.mstat{display:flex;gap:14px;margin-top:10px;font-family:var(--mono);font-size:12.5px;color:var(--tx2);flex-wrap:wrap}
+.mstat b{color:var(--tx)}
+.src{font-size:12px;color:var(--tx3);margin-top:8px}
+.src a{color:var(--tx3)}
+/* chart */
+#chart-sec{padding-top:40px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.btn{background:var(--panel);border:1px solid var(--line2);color:var(--tx);font:600 13px var(--sans);padding:7px 12px;border-radius:9px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--gold);}
+.btn.on{background:rgba(242,193,78,.14);border-color:var(--gold);color:var(--gold2)}
+.btn.play{background:var(--gold);color:#111;border-color:var(--gold)}
+select.btn{padding-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{font:700 12px var(--mono);padding:4px 9px;border-radius:8px;cursor:pointer;border:1px solid var(--mc);color:var(--mc);background:transparent;user-select:none}
+.chip.on{background:var(--mc);color:#0b0e14}
+.chart-wrap{position:relative;height:640px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0d1119}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scroller{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;cursor:crosshair}
+#scroller.drag{cursor:grabbing}
+#spacer{height:1px}
+#scroller::-webkit-scrollbar{height:12px} #scroller::-webkit-scrollbar-thumb{background:#2f3b57;border-radius:8px;border:3px solid #0d1119}
+#scroller::-webkit-scrollbar-track{background:#0d1119}
+.legend{position:absolute;top:10px;left:12px;font:12.5px var(--mono);color:var(--tx2);pointer-events:none;z-index:3;background:rgba(13,17,25,.75);padding:4px 8px;border-radius:8px}
+.legend b{color:var(--gold)}
+.tip{position:absolute;z-index:5;pointer-events:none;background:rgba(17,22,33,.97);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;font-size:12.8px;min-width:250px;max-width:330px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:none}
+.tip .h{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-weight:700}
+.tip table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+.tip td{padding:2px 0} .tip td:last-child{text-align:right}
+.replaybar{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+#slider{flex:1;min-width:200px;accent-color:var(--gold)}
+#clock{font-family:var(--mono);font-size:13px;color:var(--gold2);min-width:220px}
+.hint{font-size:12.5px;color:var(--tx3);margin-top:8px}
+.legend2{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--tx2);margin-top:10px}
+.legend2 i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table.t{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+table.t th{position:sticky;top:0;background:var(--panel2);text-align:left;font-weight:600;color:var(--tx2);padding:10px 10px;border-bottom:1px solid var(--line);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+table.t td{padding:8px 10px;border-bottom:1px solid #1b2333;font-family:var(--mono);font-size:12.5px}
+table.t tr.row{cursor:pointer} table.t tr.row:hover td{background:#182033}
+table.t tr.unf td{color:var(--tx3)}
+.mb{display:inline-block;font:700 11.5px var(--mono);color:#0b0e14;background:var(--mc);border-radius:6px;padding:1px 6px}
+.res{font-weight:700;padding:1px 7px;border-radius:6px;font-size:11.5px}
+.res.TP{background:rgba(38,166,154,.18);color:#5fd3c6} .res.SL{background:rgba(239,83,80,.18);color:#ff8a87}
+.res.TIME{background:rgba(242,193,78,.16);color:var(--gold2)} .res.NF{background:#1b2232;color:var(--tx3)}
+#eq{width:100%;height:220px;display:block}
+footer{padding:40px 0 60px;color:var(--tx3);font-size:13px;border-top:1px solid var(--line)}
+@media (max-width:640px){.wrap{padding:0 16px}.chart-wrap{height:520px}header.hero{padding-top:40px}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <span class="brand">◆ SMC·FT</span>
+  <a href="#why">Kenapa Forward Test</a><a href="#method">Aturan Main</a><a href="#blocks">Fondasi SMC</a>
+  <a href="#models">Katalog Model M1–M13</a><a href="#chart-sec">Chart Replay</a><a href="#stats">Statistik</a><a href="#log">Trade Log</a><a href="#verdict">Kesimpulan</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">XAUUSD · H1 · 1–30 September 2025 · Forward test candle demi candle</span>
+  <h1>Smart Money Concept,<br><span>diuji tanpa melihat masa depan.</span></h1>
+  <p class="lead">Tutorial SMC hampir selalu dibuat mundur: chart yang sudah jadi, lalu dicari order block atau FVG yang “kebetulan” bekerja. Di sini semua aturan ditulis dan dibekukan <b>sebelum</b> data September dijalankan. Engine bergerak candle per candle, hanya melihat candle yang sudah close, dan setiap setup diberi nomor model (M1–M13) supaya kamu tahu metode SMC mana yang memicunya, termasuk yang kalah.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="callout blue"><b>Kenapa September 2025?</b> Data CSV yang kamu kirim berakhir 25 Agustus 2026, jadi September 2026 belum ada. Saya memakai September terakhir yang lengkap, yaitu 2025. Juni–Agustus 2025 hanya dipakai sebagai “pemanasan” agar struktur, ATR dan bias H4 sudah terbentuk saat 1 September dimulai. Semua jam di chart memakai <b>UTC</b> (jeda harian broker jatuh di 21:00 UTC). New York = UTC−4 di bulan ini.</div>
+</div></header>
+
+<section id="why"><div class="wrap">
+  <h2>Kenapa tutorial SMC menyesatkan, dan apa itu forward test yang benar</h2>
+  <p class="sub">Riset untuk halaman ini tidak menemukan satu pun studi peer-reviewed yang menguji SMC/ICT. Satu-satunya uji berkontrol (placebo test FVG, 14 pengukuran lintas pasar dan timeframe) tidak menemukan bedanya FVG asli dengan zona acak berukuran sama. Klaim win rate 70–80% di broker blog turun ke ±41% ketika aturan yang sama dikodekan secara mekanis.</p>
+  <div class="grid2">
+    <div class="card"><h3>5 cara chart tutorial “berbohong”</h3>
+      <ol class="rules">
+        <li><b>Swing repaint.</b> Swing high dengan 3 candle di kanan baru <i>terbukti</i> 3 jam kemudian. Di chart jadi, ia tampak sudah ada sejak awal.</li>
+        <li><b>Memilih zona setelah harga bereaksi.</b> Ada banyak OB/FVG di chart; yang ditandai hanya yang “berhasil”. Seorang penjual indikator OB sendiri menulis: <i>“When you mark twenty zones on a chart, price will always react at one of them in hindsight.”</i></li>
+        <li><b>Definisi kabur.</b> “Displacement kuat”, “OB valid”, “refined OB” tidak punya angka. Setup yang gagal tinggal direklasifikasi sebagai “bukan OB yang benar”.</li>
+        <li><b>Narasi yang menjelaskan semuanya.</b> Naik = “distribution”, turun = “manipulation”. Teori yang tidak bisa salah juga tidak bisa diuji.</li>
+        <li><b>Bias HTF dari candle yang belum close.</b> Memakai arah H4/D1 yang baru diketahui setelah candle itu selesai.</li>
+      </ol></div>
+    <div class="card"><h3>Prinsip forward test di halaman ini</h3>
+      <ol class="rules">
+        <li><b>Aturan dibekukan dulu</b>, baru data September diputar. Tidak ada tuning setelah melihat hasil.</li>
+        <li>Di candle ke-<i>i</i>, engine hanya membaca candle <i>0…i</i> yang sudah close.</li>
+        <li>Setiap objek (swing, OB, FVG, BOS) menyimpan <code>known_at</code>, yaitu candle pertama ia bisa diketahui secara real-time.</li>
+        <li>Order dibuat di close candle <i>i</i> dan paling cepat terisi di candle <i>i+1</i>.</li>
+        <li><b>Semua</b> sinyal dicatat, termasuk yang kalah dan limit order yang tidak pernah terisi.</li>
+        <li>Diverifikasi otomatis: data dipotong di 14 titik dan setiap order sebelum titik potong harus identik. Hasilnya <b>0 selisih</b>.</li>
+      </ol></div>
+  </div>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <h2>Aturan main (parameter beku)</h2>
+  <p class="sub">SMC tidak punya angka resmi. ICT mengajar lewat video, dan semua definisi tertulis berasal dari pihak kedua (LuxAlgo, TradingView, TradeZella, FXNX, MQL5). Jadi setiap angka di bawah adalah <b>keputusan saya</b> berdasarkan riset tersebut. Tujuannya membuat SMC bisa diuji, bukan klaim bahwa ini “SMC yang paling benar”.</p>
+  <div class="tbl-wrap"><table class="t" style="min-width:700px">
+    <thead><tr><th>Komponen</th><th>Aturan yang dipakai engine</th><th>Kapan diketahui</th></tr></thead>
+    <tbody>
+      <tr><td>Swing high/low</td><td>Fractal: 3 candle di kiri &amp; 3 di kanan</td><td>3 candle setelah titik ekstrem</td></tr>
+      <tr><td>BOS / CHoCH</td><td>Close (bukan wick) menembus swing terakhir yang sudah terkonfirmasi. Searah tren = BOS, berlawanan = CHoCH</td><td>Saat candle penembus close</td></tr>
+      <tr><td>Displacement</td><td>Body ≥ 1.0×ATR(14) dan body/range ≥ 60%</td><td>Saat candle close</td></tr>
+      <tr><td>FVG</td><td>low[c3] &gt; high[c1] (bull), ukuran ≥ 0.15×ATR</td><td>Saat candle ke-3 close</td></tr>
+      <tr><td>Order Block</td><td>Candle berlawanan terakhir di titik ekstrem leg yang memicu BOS/CHoCH (rentang high–low)</td><td>Saat BOS/CHoCH terjadi</td></tr>
+      <tr><td>Liquidity sweep</td><td>Wick menembus swing terkonfirmasi lalu close kembali di sisi dalam</td><td>Saat candle sweep close</td></tr>
+      <tr><td>Bias HTF</td><td>Struktur H4 (fractal 2) dibangun dari H1. Model continuation wajib searah H4, model reversal hanya dilarang melawan H4</td><td>Saat candle H4 selesai</td></tr>
+      <tr><td>Stop Loss</td><td>Di luar level struktural + buffer 0.15×ATR</td><td>—</td></tr>
+      <tr><td>Take Profit</td><td>Liquidity lawan terdekat (swing yang belum tersapu, PDH/PDL, Asian high/low) yang memberi 1.5R–4R. Jika tidak ada → 2R</td><td>—</td></tr>
+      <tr><td>Eksekusi</td><td>Limit order hidup 12 candle. Market entry (M9, M13) di open candle berikutnya. Satu posisi per model. Time stop 48 jam</td><td>—</td></tr>
+      <tr><td>Konflik intrabar</td><td>Jika SL &amp; TP tersentuh di candle yang sama → dianggap <b>SL dulu</b>. Di candle pengisian limit, TP tidak dihitung</td><td>Konservatif</td></tr>
+      <tr><td>Biaya</td><td>$0.30/oz per trade (spread + slippage). Riset: biaya all-in broker ±$0.10–0.20, jadi ini sengaja dibuat lebih berat</td><td>—</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section id="blocks"><div class="wrap">
+  <h2>Fondasi SMC (blok bangunan A–L)</h2>
+  <p class="sub">Model entry (M1–M13) hanyalah kombinasi dari blok-blok ini. Blok diberi huruf supaya tidak tertukar dengan nomor model. Di setiap kartu ada bagian <b>“Kapan diketahui”</b>: di situlah biasanya tutorial berbuat curang.</p>
+  <div class="grid3">
+    <div class="card"><h3><span class="tag">A</span>Market Structure</h3><p>Rangkaian swing high &amp; swing low: HH/HL = uptrend, LH/LL = downtrend. Ada struktur <i>internal</i> (swing kecil) dan <i>swing/external</i> (swing besar). LuxAlgo memakai 5 bar untuk internal dan 50 bar untuk swing.</p><div class="when"><b>Kapan diketahui:</b> swing dengan N bar di kanan baru pasti N candle kemudian. Semua turunan (BOS, OB, OTE) mewarisi delay ini.</div></div>
+    <div class="card"><h3><span class="tag">B</span>Break of Structure (BOS)</h3><p>Close menembus swing searah tren (HH baru di uptrend). Ini konfirmasi kelanjutan tren. Versi close-based lebih tahan dari wick palsu dibanding versi wick-based.</p><div class="when"><b>Kapan diketahui:</b> saat candle penembus close, dan hanya jika swing-nya sudah terkonfirmasi sebelumnya.</div></div>
+    <div class="card"><h3><span class="tag">C</span>CHoCH / MSS</h3><p><i>Change of Character</i>: break pertama yang melawan tren. ICT menyebutnya <i>Market Structure Shift</i> bila didahului sweep dan disertai displacement. joshyattridge dan LuxAlgo melabeli kejadian yang berbeda untuk konsep yang sama.</p><div class="when"><b>Kapan diketahui:</b> saat close menembus swing lawan. Displacement-nya tidak punya angka resmi, jadi harus dipilih (di sini ≥1 ATR).</div></div>
+    <div class="card"><h3><span class="tag">D</span>Displacement</h3><p>Gerakan satu arah dengan candle berbody besar yang meninggalkan inefisiensi (FVG). Candle kecil yang saling tumpang tindih tidak dihitung. Ini yang membedakan “break serius” dari noise.</p><div class="when"><b>Kapan diketahui:</b> saat candle close. Definisi kuantitatif adalah inferensi (body ≥ 1–1.5 ATR).</div></div>
+    <div class="card"><h3><span class="tag">E</span>Liquidity (BSL / SSL)</h3><p><i>Buy-side liquidity</i> = kumpulan stop di atas swing high / equal highs / PDH. <i>Sell-side</i> = di bawah swing low / equal lows / PDL. SMC menganggap harga “ditarik” ke sana (<i>draw on liquidity</i>). Equal highs LuxAlgo: selisih ≤ 0.1×ATR(200).</p><div class="when"><b>Kapan diketahui:</b> levelnya sendiri harus sudah terkonfirmasi sebagai swing. PDH/PDL diketahui setelah hari sebelumnya selesai.</div></div>
+    <div class="card"><h3><span class="tag">F</span>Liquidity Sweep / Stop Hunt</h3><p>Harga menembus level liquidity dengan wick lalu ditolak. “Close di luar level biasanya membatalkan setup.” Inducement = liquidity kecil yang sengaja dipancing sebelum gerakan utama.</p><div class="when"><b>Kapan diketahui:</b> saat candle sweep close kembali di dalam. Sebelum close, ia tak bisa dibedakan dari breakout sungguhan.</div></div>
+    <div class="card"><h3><span class="tag">G</span>Order Block (OB)</h3><p>Candle berlawanan terakhir sebelum gerakan kuat yang mematahkan struktur. Bullish OB = candle turun terakhir sebelum rally. LuxAlgo &amp; joshyattridge justru memilih candle dengan low terendah di antara swing dan break. Mitigated = disentuh. Invalid = close menembus sisi jauh.</p><div class="when"><b>Kapan diketahui:</b> baru saat BOS/CHoCH terjadi, bukan saat candle OB terbentuk. Tutorial biasanya menggambarnya “dari awal”.</div></div>
+    <div class="card"><h3><span class="tag">H</span>Fair Value Gap (FVG)</h3><p>Imbalance 3 candle: low candle-3 &gt; high candle-1 (bull). <i>Consequent Encroachment</i> (CE) = titik 50% gap. FVG dianggap gagal jika ada close menembus sisi jauhnya.</p><div class="when"><b>Kapan diketahui:</b> saat candle ke-3 close. Library populer menyimpannya di candle tengah (shift −1), sehingga backtest naif mengintip masa depan.</div></div>
+    <div class="card"><h3><span class="tag">I</span>Inversion FVG (iFVG)</h3><p>FVG yang di-close-tembus oleh harga dari sisi lain. Fungsinya terbalik: bearish FVG yang ditembus ke atas menjadi support.</p><div class="when"><b>Kapan diketahui:</b> saat candle penembus close. Sumber berbeda soal syaratnya: harus body close atau cukup tembus.</div></div>
+    <div class="card"><h3><span class="tag">J</span>Breaker vs Mitigation Block</h3><p>OB yang gagal dan ditembus berubah fungsi. <b>Breaker</b> = OB gagal <i>setelah</i> leg-nya menyapu liquidity. <b>Mitigation block</b> = gagal <i>tanpa</i> sweep (failure swing). Kata LuxAlgo: “Sweep means breaker, failure means mitigation block.”</p><div class="when"><b>Kapan diketahui:</b> saat close menembus sisi jauh OB.</div></div>
+    <div class="card"><h3><span class="tag">K</span>Premium / Discount &amp; OTE</h3><p>Dealing range dibagi di 50% (equilibrium). Beli di <i>discount</i> (bawah 50%), jual di <i>premium</i>. <b>OTE</b> = retracement 62–79%, dengan sweet spot 70.5%. Riset tidak menemukan bukti statistik keunggulan 70.5%.</p><div class="when"><b>Kapan diketahui:</b> range hanya valid setelah kedua ujung swing-nya terkonfirmasi.</div></div>
+    <div class="card"><h3><span class="tag">L</span>Waktu: Killzone, Asian Range, Midnight Open</h3><p>Jam New York: Asian 20:00–00:00, London 02:00–05:00, NY AM 07:00–10:00, NY PM 13:30–16:00. Silver Bullet: 03–04, 10–11, 14–15. Midnight open 00:00 NY = “true open”. Di September (EDT) London KZ = 06:00–09:00 UTC.</p><div class="when"><b>Kapan diketahui:</b> Asian range baru final pada 00:00 NY. Library joshyattridge memakai UTC tanpa koreksi DST.</div></div>
+  </div>
+</div></section>
+
+<section id="models"><div class="wrap">
+  <h2>Katalog Model Entry SMC/ICT: M1–M13</h2>
+  <p class="sub">Hampir semua model memakai kerangka yang sama: <b>bias HTF → event liquidity (sweep) → displacement yang mematahkan struktur → retrace ke zona (FVG/OB/breaker/OTE) → entry</b>. Perbedaannya ada di zona entry, wajib-tidaknya sweep, dan filter waktu. Angka di bawah tiap kartu adalah hasil forward test September 2025. Nomor yang sama dipakai sebagai label di chart.</p>
+  <div class="grid2" id="modelCards"></div>
+</div></section>
+
+<section id="chart-sec"><div class="wrap">
+  <h2>Chart Replay XAUUSD H1: September 2025</h2>
+  <p class="sub">Scroll/drag ke kanan untuk berjalan maju. Klik <b>▶ Replay</b> untuk memutar candle satu per satu: setup baru muncul di candle saat ia <i>benar-benar diketahui</i>, swing baru muncul 3 jam setelah terbentuk, dan hasil trade baru terlihat setelah SL/TP tersentuh. Arahkan kursor ke label untuk detail.</p>
+  <div class="toolbar">
+    <button class="btn play" id="bPlay">▶ Replay</button>
+    <button class="btn" id="bAll">Tampilkan semua</button>
+    <select class="btn" id="speed"><option value="300">0.5×</option><option value="150" selected>1×</option><option value="70">2×</option><option value="30">5×</option></select>
+    <span style="width:10px"></span>
+    <button class="btn" id="zOut">−</button><button class="btn" id="zIn">+</button>
+    <button class="btn" id="tZones">Konteks semua</button>
+    <button class="btn" id="tStruct">Struktur</button>
+    <button class="btn on" id="tUnf">Order tak terisi</button>
+    <button class="btn on" id="tSess">Killzone</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="chart-wrap" id="cw">
+    <canvas id="cv"></canvas>
+    <div class="legend" id="lg"></div>
+    <div id="scroller"><div id="spacer"></div></div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="replaybar"><span id="clock"></span><input type="range" id="slider" min="0" max="100" value="100"></div>
+  <div class="legend2">
+    <span><i style="background:rgba(38,166,154,.45)"></i>Area target (Entry→TP)</span>
+    <span><i style="background:rgba(239,83,80,.45)"></i>Area risiko (Entry→SL)</span>
+    <span><i style="background:transparent;border:1px dashed #9aa6bd"></i>Limit order menunggu / tak terisi</span>
+    <span><i style="background:rgba(122,162,255,.22)"></i>Killzone London &amp; NY AM</span>
+    <span>✓ TP · ✗ SL · ⏱ time stop</span>
+  </div>
+  <p class="hint">Tips: drag di chart untuk menggeser, Ctrl/⌘ + scroll untuk zoom, klik baris di Trade Log untuk melompat ke setup.</p>
+</div></section>
+
+<section id="stats"><div class="wrap">
+  <h2>Statistik hasil forward test</h2>
+  <p class="sub">R = hasil dibagi risiko awal (−1R = kena SL penuh), sudah dikurangi biaya $0.30. Kurva ekuitas diurutkan berdasarkan waktu exit.</p>
+  <div class="card" style="padding:12px 14px 6px;margin-bottom:16px"><svg id="eq"></svg></div>
+  <div class="tbl-wrap"><table class="t" id="mtab"><thead><tr><th>Model</th><th>Nama</th><th>Tipe</th><th>Sinyal</th><th>Terisi</th><th>Menang</th><th>Win %</th><th>Total R</th><th>Rata² R</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="log"><div class="wrap">
+  <h2>Trade Log (semua sinyal, tanpa seleksi)</h2>
+  <p class="sub">Waktu dalam UTC. “Dibuat” = candle close tempat keputusan diambil. Klik baris untuk melihatnya di chart.</p>
+  <div class="tbl-wrap" style="max-height:560px;overflow:auto"><table class="t" id="ltab"><thead><tr><th>#</th><th>Model</th><th>Arah</th><th>Dibuat</th><th>Entry</th><th>SL</th><th>TP</th><th>RR</th><th>TP via</th><th>Exit</th><th>Hasil</th><th>R</th><th>Pemicu</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="verdict"><div class="wrap">
+  <h2>Kesimpulan jujur</h2>
+  <div class="grid2" id="verdictBox"></div>
+  <div class="callout red"><b>Batas besar uji ini:</b> satu bulan H1 hanya menghasilkan puluhan trade. Dengan sampel sekecil ini, interval kepercayaan win rate selebar ±15–20 poin. Uji placebo FVG yang ditemukan riset memperkirakan butuh sekitar 1.000 zona untuk bisa menyimpulkan sesuatu. Hasil September, bagus atau buruk, <b>tidak membuktikan</b> edge maupun ketiadaan edge. Yang terbukti adalah hal lain: SMC <i>bisa</i> dijadikan aturan objektif, dan begitu objektif, hasilnya jauh lebih biasa daripada screenshot tutorial.</div>
+  <div class="callout"><b>Langkah berikutnya yang masuk akal:</b> jalankan aturan beku yang sama (tanpa diubah) di bulan Oktober, November, dan seterusnya sebagai forward test lanjutan, lalu bandingkan setiap model dengan baseline acak (entry di jam dan arah acak dengan SL/TP yang sama). Model yang tidak mengalahkan baseline acak setelah ratusan trade sebaiknya dibuang.</div>
+</div></section>
+
+<footer><div class="wrap">
+  Dibuat dari data CSV XAUUSD H1 milik pengguna. Engine: Python (<code>smc_forward/</code>), uji anti look-ahead: <code>verify_no_lookahead.py</code>. Sumber riset konsep: LuxAlgo concept library, TradingView scripts/education, TradeZella, QuantumAlgo, FXNX, Audacity Capital, MQL5, library joshyattridge/smart-money-concepts, placebo test FVG (algolego, TradingView). Bukan saran investasi.
+</div></footer>
+
+<script>
+const D = /*DATA*/null;
+const COLORS = {1:'#ff6b6b',2:'#4dabf7',3:'#51cf66',4:'#da77f2',5:'#ff922b',6:'#ffd43b',7:'#3bc9db',8:'#f783ac',9:'#a9e34b',10:'#9775fa',11:'#e9ecef',12:'#20c997',13:'#91a7ff'};
+const MODELS = [
+ {m:1,type:'rev',fit:'good',alias:'“One Setup For Life” · Market Maker model skala kecil',
+  steps:['Harga menyapu liquidity: wick menembus swing low terkonfirmasi lalu close kembali di atasnya (SSL sweep).','Dalam ≤12 candle, close menembus swing high yang terbentuk sebelum sweep (MSS/CHoCH).','Leg displacement tersebut meninggalkan FVG searah.','Pasang limit order di CE (50%) FVG itu.'],
+  e:'Limit di CE FVG dari leg MSS',s:'Di luar ekstrem sweep + 0.15 ATR',t:'Liquidity lawan (1.5–4R), kalau tidak ada 2R',
+  src:'QuantumAlgo ICT 2022 guide; TradingView “ICT 2022 Model” script'},
+ {m:2,type:'con',fit:'good',alias:'Classic SMC: “jangan kejar, tunggu retest”',
+  steps:['Bias H4 searah.','BOS: close menembus swing searah tren H1.','OB = candle berlawanan terakhir di titik ekstrem leg penembus.','Limit di tepi proksimal OB (top untuk long). Jika OB meninggalkan FVG, label menjadi M12.'],
+  e:'Tepi proksimal OB',s:'Tepi distal OB + buffer',t:'Liquidity lawan / 2R',src:'MQL5 SMC guide; TradingView Order Blocks education'},
+ {m:3,type:'con',fit:'good',alias:'Displacement FVG continuation',
+  steps:['Tren H1 dan H4 searah.','Candle displacement (body ≥1 ATR, ≥60% range) menciptakan FVG searah tren.','Limit di CE (50%) FVG.'],
+  e:'CE FVG',s:'Di luar candle pertama FVG + buffer',t:'Liquidity lawan / 2R',src:'QuantumAlgo; TradeZella (“satu FVG bersih per leg lebih baik”)'},
+ {m:4,type:'con',fit:'good',alias:'Optimal Trade Entry: Fibonacci 62–79%',
+  steps:['Bias H4 searah, lalu BOS.','Ukur leg impuls dari ekstrem awal ke ekstrem terbaru (minimal 2 ATR).','Limit di retracement 0.705, yang otomatis berada di discount/premium.'],
+  e:'Fib 0.705 dari leg',s:'Di luar 1.0 (awal leg) + buffer',t:'Liquidity lawan / 2R',src:'LuxAlgo OTE; Audacity Capital; FXNX fib settings'},
+ {m:5,type:'rev',fit:'good',alias:'OB gagal setelah sweep → berubah fungsi',
+  steps:['Sebuah OB terbentuk, lalu leg-nya menyapu swing sebelumnya (sweep).','Harga berbalik dan close menembus sisi jauh OB tersebut.','OB yang patah menjadi breaker. Limit di retest tepi proksimal.'],
+  e:'Tepi proksimal breaker',s:'Sisi jauh breaker + buffer',t:'Liquidity lawan / 2R',src:'LuxAlgo Breaker Block'},
+ {m:6,type:'rev',fit:'good',alias:'Failure swing: seperti breaker, tanpa sweep',
+  steps:['Sebuah OB terbentuk, tetapi swing berikutnya gagal membuat ekstrem baru (tanpa sweep).','Close menembus sisi jauh OB.','Limit di retest zona.'],
+  e:'Tepi proksimal zona',s:'Sisi jauh zona + buffer',t:'Liquidity lawan / 2R',src:'LuxAlgo Mitigation Block; FXNX'},
+ {m:7,type:'rev',fit:'mid',alias:'iFVG: FVG yang berbalik fungsi',
+  steps:['Sweep liquidity di sekitar leg FVG.','Candle displacement close menembus FVG dari sisi berlawanan (inversion).','Limit di tepi iFVG saat harga kembali.'],
+  e:'Tepi iFVG',s:'Di luar ekstrem leg + buffer',t:'Liquidity lawan / 2R',src:'TradeZella IFVG model'},
+ {m:8,type:'rev',fit:'mid',alias:'Unicorn: Breaker ∩ FVG',
+  steps:['Breaker valid (seperti M5, dengan sweep).','FVG dari leg penembus overlap dengan zona breaker.','Limit di tepi area overlap.'],
+  e:'Tepi overlap breaker–FVG',s:'Sisi jauh breaker + buffer',t:'Liquidity lawan / 2R',src:'TrendDiva (TradingView, XAUUSD); Kodexius Unicorn script'},
+ {m:9,type:'rev',fit:'good',alias:'False breakout (Connors/Raschke 1995 → versi ICT)',
+  steps:['Wick menembus high/low hari sebelumnya (PDH/PDL, hari New York).','Candle yang sama close kembali di dalam (penolakan).','Market entry di open candle berikutnya.'],
+  e:'Market, open candle berikutnya',s:'Di luar wick + buffer',t:'Liquidity lawan / 2R',src:'LuxAlgo Turtle Soup; Audacity Capital'},
+ {m:10,type:'rev',fit:'mid',alias:'AMD: Accumulation → Manipulation → Distribution',
+  steps:['Asian range (20:00–00:00 NY) dan midnight open (00:00 NY) menjadi acuan.','Antara 02:00–09:00 NY, harga menembus Asian low dan berada di bawah midnight open (Judas swing).','Candle displacement close kembali di atas midnight open.','Limit di 50% leg distribusi.'],
+  e:'50% leg dari low hari itu',s:'Di luar ekstrem Judas + buffer',t:'Liquidity lawan / 2R',src:'LuxAlgo Judas Swing; FXNX XAUUSD AMD'},
+ {m:11,type:'rev',fit:'bad',alias:'Jendela 03–04 / 10–11 / 14–15 NY: proxy kasar di H1',
+  steps:['FVG harus lahir di dalam jendela waktu: candle displacement tepat di jam 03, 10, atau 14 NY.','Limit di CE FVG.','Catatan: aslinya dieksekusi di M1–M5. Di H1 jendela hanya 1 candle, jadi ini aproksimasi.'],
+  e:'CE FVG di jendela',s:'Di luar candle pertama FVG + buffer',t:'Liquidity lawan / 2R',src:'LuxAlgo Silver Bullet'},
+ {m:12,type:'con',fit:'good',alias:'OB dengan imbalance: zona “lebih kuat”',
+  steps:['Sama seperti M2: bias H4 searah, lalu BOS.','Syarat tambahan: leg dari OB meninggalkan FVG (displacement nyata).','Limit di tepi proksimal OB.'],
+  e:'Tepi proksimal OB',s:'Tepi distal OB + buffer',t:'Liquidity lawan / 2R',src:'TradingView “ICT Auto-Validated SMC”; MQL5'},
+ {m:13,type:'rev',fit:'mid',alias:'London open reversal',
+  steps:['Asian range 20:00–00:00 NY final saat midnight.','Di London killzone (02:00–05:00 NY), wick menembus Asian high/low lalu close kembali ke dalam range.','Market entry di open berikutnya, menuju sisi lain range / liquidity.'],
+  e:'Market, open candle berikutnya',s:'Di luar wick sweep + buffer',t:'Sisi lawan Asian range / liquidity, kalau tidak ada 2R',src:'TradingView “Asian Range Liquidity Sweep KZ Reversal”'}
+];
+const FIT={good:'Cocok di H1',mid:'Aproksimasi H1',bad:'Aslinya LTF'};
+const TYPE={rev:'Reversal',con:'Continuation'};
+const bars=D.bars, trades=D.trades, N=bars.length;
+const fmt=(x,d=2)=>(x>0?'+':'')+x.toFixed(d);
+const DAY=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const tdate=s=>new Date(s.replace(' ','T')+':00Z');
+const hhmm=i=>bars[Math.min(i,N-1)][0].slice(11,16);
+const dlabel=i=>{const d=tdate(bars[i][0]);return `${DAY[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2,'0')} ${MON[d.getUTCMonth()]}`};
+const tfull=i=>`${dlabel(i)} ${hhmm(i)}`;
+
+/* ---------- stats ---------- */
+const filled=trades.filter(t=>t.filled);
+const byM={}; for(let m=1;m<=13;m++) byM[m]={sig:0,n:0,w:0,R:0};
+trades.forEach(t=>{const s=byM[t.m];s.sig++; if(t.filled){s.n++; s.R+=t.r; if(t.r>0)s.w++;}});
+const totR=filled.reduce((a,t)=>a+t.r,0), wins=filled.filter(t=>t.r>0).length;
+const gp=filled.filter(t=>t.r>0).reduce((a,t)=>a+t.r,0), gl=-filled.filter(t=>t.r<0).reduce((a,t)=>a+t.r,0);
+const eqs=[...filled].sort((a,b)=>a.exit-b.exit); let c=0,pk=0,mdd=0; const curve=[[eqs.length?eqs[0].fill:0,0]];
+eqs.forEach(t=>{c+=t.r; pk=Math.max(pk,c); mdd=Math.max(mdd,pk-c); curve.push([t.exit,c,t]);});
+function wilson(k,n,z=1.96){if(!n)return[0,0];const p=k/n,d=1+z*z/n,ce=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return[ce-h,ce+h]}
+const ci=wilson(wins,filled.length);
+const longs=filled.filter(t=>t.side==='long'), shorts=filled.filter(t=>t.side==='short');
+const sumR=a=>a.reduce((x,t)=>x+t.r,0);
+const avgRR=filled.reduce((a,t)=>a+t.rr,0)/filled.length;
+document.getElementById('kpis').innerHTML=[
+ ['Sinyal total',trades.length,`${filled.length} terisi · ${trades.length-filled.length} limit tak terisi`],
+ ['Win rate',(100*wins/filled.length).toFixed(1)+'%',`${wins}/${filled.length} · 95% CI ${(ci[0]*100).toFixed(0)}–${(ci[1]*100).toFixed(0)}%`],
+ ['Total hasil',`<span class="${totR>=0?'pos':'neg'}">${fmt(totR)}R</span>`,'setelah biaya $0.30/trade'],
+ ['Profit factor',(gp/gl).toFixed(2),`gross +${gp.toFixed(1)}R / −${gl.toFixed(1)}R`],
+ ['Max drawdown',`<span class="neg">−${mdd.toFixed(1)}R</span>`,'urut waktu exit'],
+ ['Rata² RR rencana','1 : '+avgRR.toFixed(2),'break-even win ≈ '+(100/(1+avgRR)).toFixed(0)+'%']
+].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+
+/* ---------- model cards ---------- */
+document.getElementById('modelCards').innerHTML=MODELS.map(M=>{const s=byM[M.m];return `
+<div class="model" style="--mc:${COLORS[M.m]}">
+  <div class="hd"><span class="badge">M${M.m}</span><div><div class="nm">${D.names[M.m]}</div><div class="al">${M.alias}</div></div></div>
+  <div class="pills"><span class="pill ${M.type}">${TYPE[M.type]}</span><span class="pill ${M.fit}">${FIT[M.fit]}</span></div>
+  <ol class="steps">${M.steps.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <dl class="esl"><dt class="e">Entry</dt><dd>${M.e}</dd><dt class="s">SL</dt><dd>${M.s}</dd><dt class="t">TP</dt><dd>${M.t}</dd></dl>
+  <div class="mstat"><span>Sinyal <b>${s.sig}</b></span><span>Terisi <b>${s.n}</b></span><span>Menang <b>${s.w}</b></span><span>Total <b class="${s.R>=0?'pos':'neg'}">${s.n?fmt(s.R)+'R':'—'}</b></span></div>
+  <div class="src">Sumber definisi: ${M.src}</div>
+</div>`}).join('');
+
+/* ---------- model table ---------- */
+document.querySelector('#mtab tbody').innerHTML=MODELS.map(M=>{const s=byM[M.m];return `<tr><td><span class="mb" style="--mc:${COLORS[M.m]}">M${M.m}</span></td><td style="font-family:var(--sans)">${D.names[M.m]}</td><td>${TYPE[M.type]}</td><td>${s.sig}</td><td>${s.n}</td><td>${s.w}</td><td>${s.n?(100*s.w/s.n).toFixed(0)+'%':'—'}</td><td class="${s.R>=0?'pos':'neg'}">${s.n?fmt(s.R):'—'}</td><td>${s.n?fmt(s.R/s.n):'—'}</td></tr>`}).join('')
+ +`<tr><td></td><td style="font-family:var(--sans);font-weight:700">Semua model</td><td></td><td>${trades.length}</td><td>${filled.length}</td><td>${wins}</td><td>${(100*wins/filled.length).toFixed(0)}%</td><td class="${totR>=0?'pos':'neg'}"><b>${fmt(totR)}</b></td><td>${fmt(totR/filled.length)}</td></tr>`;
+
+/* ---------- trade log ---------- */
+const RES={TP:'✓ TP',SL:'✗ SL',TIME:'⏱ Time'};
+document.querySelector('#ltab tbody').innerHTML=trades.map(t=>`<tr class="row ${t.filled?'':'unf'}" data-n="${t.n}">
+<td>${t.n}</td><td><span class="mb" style="--mc:${COLORS[t.m]}">M${t.m}</span></td><td class="${t.side==='long'?'pos':'neg'}">${t.side==='long'?'▲ Long':'▼ Short'}</td>
+<td>${tfull(t.created)}</td><td>${t.entry.toFixed(2)}</td><td>${t.sl.toFixed(2)}</td><td>${t.tp.toFixed(2)}</td><td>1:${t.rr}</td><td>${t.tpk==='liquidity'?'Liquidity':'2R'}</td>
+<td>${t.filled?tfull(t.exit):'—'}</td><td>${t.filled?`<span class="res ${t.res}">${RES[t.res]}</span>`:'<span class="res NF">tak terisi</span>'}</td>
+<td class="${t.filled?(t.r>=0?'pos':'neg'):''}">${t.filled?fmt(t.r):'—'}</td><td style="font-family:var(--sans);color:var(--tx2)">${t.note}</td></tr>`).join('');
+
+/* ---------- verdict ---------- */
+const best=Object.entries(byM).filter(([m,s])=>s.n).sort((a,b)=>b[1].R-a[1].R);
+document.getElementById('verdictBox').innerHTML=`
+<div class="card"><h3>Apa yang terjadi di September 2025</h3>
+<p>Emas naik kuat dari ±3.440 ke ±3.860 (+12%). Dari ${filled.length} trade terisi, <b>${longs.length} long</b> menghasilkan <b class="${sumR(longs)>=0?'pos':'neg'}">${fmt(sumR(longs))}R</b> (${longs.filter(t=>t.r>0).length} menang), sedangkan <b>${shorts.length} short</b> menghasilkan <b class="${sumR(shorts)>=0?'pos':'neg'}">${fmt(sumR(shorts))}R</b> (${shorts.filter(t=>t.r>0).length} menang). Hampir semua kerugian datang dari mencoba melawan tren besar setiap kali struktur H4 sempat berbalik sebentar.</p>
+<p>Total <b class="${totR>=0?'pos':'neg'}">${fmt(totR)}R</b> dengan win rate ${(100*wins/filled.length).toFixed(1)}% (95% CI ${(ci[0]*100).toFixed(0)}–${(ci[1]*100).toFixed(0)}%). Break-even untuk RR rata-rata 1:${avgRR.toFixed(2)} kira-kira ${(100/(1+avgRR)).toFixed(0)}%, dan angka itu ada di dalam interval. Jadi secara statistik, hasil ini <b>tidak bisa dibedakan dari kebetulan</b>, ke arah mana pun.</p></div>
+<div class="card"><h3>Per model</h3>
+<p>Terbaik bulan ini: ${best.slice(0,3).map(([m,s])=>`<span class="mb" style="--mc:${COLORS[m]}">M${m}</span> ${fmt(s.R)}R (${s.n} trade)`).join(', ')}.</p>
+<p>Terburuk: ${best.slice(-3).reverse().map(([m,s])=>`<span class="mb" style="--mc:${COLORS[m]}">M${m}</span> ${fmt(s.R)}R (${s.n} trade)`).join(', ')}.</p>
+<p>Dengan 0–6 trade per model, peringkat ini <b>hampir pasti acak</b>. Jangan memilih “model terbaik” dari tabel ini, karena itu persis cherry-picking yang ingin kita hindari. Yang lebih jujur: banyak model memicu di candle yang sama (lihat #27/#28, #40/#41, #62/#63). Artinya label SMC yang berbeda sering hanya nama lain untuk satu kejadian harga yang sama.</p>
+<p>${trades.length-filled.length} dari ${trades.length} sinyal limit <b>tidak pernah terisi</b>. Di tutorial, setup seperti ini tidak pernah ditampilkan, padahal di trading nyata ia ada.</p></div>`;
+
+/* ---------- equity svg ---------- */
+(function(){const sv=document.getElementById('eq');const W=sv.clientWidth||1000,H=220,pl=44,pr=14,pt=12,pb=24;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const xs=i=>pl+(W-pl-pr)*i/(curve.length-1||1);const ys=curve.map(p=>p[1]);const mn=Math.min(0,...ys)-1,mx=Math.max(0,...ys)+1;const y=v=>pt+(H-pt-pb)*(mx-v)/(mx-mn);
+ let g='';for(let v=Math.ceil(mn);v<=mx;v+= Math.max(1,Math.round((mx-mn)/6))){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#3a4763':'#1c2436'}"/><text x="${pl-8}" y="${y(v)+4}" fill="#6f7c94" font-size="11" text-anchor="end" font-family="JetBrains Mono">${v}R</text>`}
+ const pts=curve.map((p,i)=>`${xs(i)},${y(p[1])}`).join(' ');
+ const area=`${xs(0)},${y(0)} ${pts} ${xs(curve.length-1)},${y(0)}`;
+ let dots=curve.slice(1).map((p,i)=>`<circle cx="${xs(i+1)}" cy="${y(p[1])}" r="4" fill="${COLORS[p[2].m]}" stroke="#0b0e14" stroke-width="1.5"><title>#${p[2].n} M${p[2].m} ${fmt(p[2].r)}R</title></circle>`).join('');
+ sv.innerHTML=`${g}<polygon points="${area}" fill="${totR>=0?'rgba(38,166,154,.12)':'rgba(239,83,80,.10)'}"/><polyline points="${pts}" fill="none" stroke="#f2c14e" stroke-width="2.2"/>${dots}<text x="${pl}" y="${H-6}" fill="#6f7c94" font-size="11" font-family="Inter">Trade ke-1 → ke-${curve.length-1} (urut waktu exit). Warna titik = model.</text>`;})();
+
+/* ================= CHART ================= */
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), sc=document.getElementById('scroller'), sp=document.getElementById('spacer'), tip=document.getElementById('tip'), lg=document.getElementById('lg');
+const S={bw:16,cut:Infinity,on:new Set(Object.keys(COLORS).map(Number)),zones:false,struct:false,unf:true,sess:true,mx:-1,my:-1,hl:null,playing:false,timer:null};
+const AXR=72, AXB=28, PADL=10;
+let W=0,H=0,dpr=1,hits=[];
+function resize(){dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;sp.style.width=(N*S.bw+W*0.35)+'px';draw();}
+const X=i=>PADL+i*S.bw+S.bw/2-sc.scrollLeft;
+function visTrades(){return trades.filter(t=>S.on.has(t.m)&&(t.filled||S.unf)&&t.created<=S.cut)}
+function draw(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);hits=[];
+ const pw=W-AXR, ph=H-AXB;
+ const i0=Math.max(0,Math.floor((sc.scrollLeft-PADL)/S.bw)-1), i1=Math.min(N-1,Math.ceil((sc.scrollLeft+pw)/S.bw)+1);
+ const last=Math.min(i1,S.cut===Infinity?N-1:S.cut);
+ let lo=Infinity,hi=-Infinity;for(let i=i0;i<=last;i++){lo=Math.min(lo,bars[i][3]);hi=Math.max(hi,bars[i][2]);}
+ const VT=visTrades().filter(t=>{const e=t.filled?t.exit:t.expire;return e>=i0&&t.created<=i1});
+ VT.forEach(t=>{lo=Math.min(lo,t.sl,t.tp,t.entry);hi=Math.max(hi,t.sl,t.tp,t.entry)});
+ if(!isFinite(lo)){lo=3400;hi=3500}
+ const pad=(hi-lo)*.07; lo-=pad; hi+=pad;
+ const Y=p=>12+(ph-24)*(hi-p)/(hi-lo);
+ ctx.save();ctx.beginPath();ctx.rect(0,0,pw,ph);ctx.clip();
+ // sessions
+ if(S.sess){for(let i=i0;i<=i1;i++){const h=+bars[i][0].slice(11,13);let col=null;if(h>=6&&h<9)col='rgba(122,162,255,.07)';else if(h>=11&&h<14)col='rgba(242,193,78,.06)';if(col){ctx.fillStyle=col;ctx.fillRect(X(i)-S.bw/2,0,S.bw,ph)}}}
+ // grid
+ const step=niceStep((hi-lo)/8);ctx.font='11px JetBrains Mono';
+ for(let p=Math.ceil(lo/step)*step;p<hi;p+=step){ctx.strokeStyle='#161d2b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,Y(p)+.5);ctx.lineTo(pw,Y(p)+.5);ctx.stroke();}
+ for(let i=Math.max(1,i0);i<=i1;i++){if(bars[i][0].slice(0,10)!==bars[i-1][0].slice(0,10)){ctx.strokeStyle='#222b3d';ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(X(i)-S.bw/2+.5,0);ctx.lineTo(X(i)-S.bw/2+.5,ph);ctx.stroke();ctx.setLineDash([])}}
+ if(D.sep_start>=i0&&D.sep_start<=i1){ctx.strokeStyle='rgba(242,193,78,.6)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X(D.sep_start)-S.bw/2,0);ctx.lineTo(X(D.sep_start)-S.bw/2,ph);ctx.stroke();ctx.fillStyle='#f2c14e';ctx.font='600 11px Inter';ctx.fillText('MULAI FORWARD TEST →',X(D.sep_start)-S.bw/2+6,ph-10)}
+ // zones & contexts
+ VT.forEach(t=>drawCtx(t,Y,S.zones||S.hl===t.n));
+ // positions
+ VT.forEach(t=>drawPos(t,Y));
+ // candles
+ const cw=Math.max(1,S.bw*0.68);
+ for(let i=i0;i<=last;i++){const [ts,o,h,l,c]=bars[i];const up=c>=o;const col=up?'#26a69a':'#ef5350';const x=X(i);
+  ctx.strokeStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,Y(h));ctx.lineTo(Math.round(x)+.5,Y(l));ctx.stroke();
+  const yt=Y(Math.max(o,c)),yb=Y(Math.min(o,c));ctx.fillStyle=col;ctx.fillRect(Math.round(x-cw/2),yt,Math.round(cw),Math.max(1,yb-yt));}
+ // structure
+ if(S.struct)drawStruct(i0,i1,Y);
+ // badges & exits
+ drawBadges(VT,Y);
+ // replay cut line
+ if(S.cut!==Infinity&&S.cut>=i0&&S.cut<=i1){ctx.strokeStyle='rgba(242,193,78,.8)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(S.cut)+S.bw/2,0);ctx.lineTo(X(S.cut)+S.bw/2,ph);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(242,193,78,.05)';ctx.fillRect(X(S.cut)+S.bw/2,0,pw,ph);}
+ // crosshair
+ let hov=-1;
+ if(S.mx>=0&&S.mx<pw&&S.my<ph){hov=Math.floor((S.mx+sc.scrollLeft-PADL)/S.bw);ctx.strokeStyle='rgba(169,180,200,.35)';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(X(hov)+.5,0);ctx.lineTo(X(hov)+.5,ph);ctx.moveTo(0,S.my+.5);ctx.lineTo(pw,S.my+.5);ctx.stroke();ctx.setLineDash([]);}
+ ctx.restore();
+ // price axis
+ ctx.fillStyle='#0d1119';ctx.fillRect(pw,0,AXR,H);ctx.strokeStyle='#253048';ctx.beginPath();ctx.moveTo(pw+.5,0);ctx.lineTo(pw+.5,ph);ctx.stroke();
+ ctx.fillStyle='#6f7c94';ctx.font='11px JetBrains Mono';
+ for(let p=Math.ceil(lo/step)*step;p<hi;p+=step){ctx.fillText(p.toFixed(step<1?2:0),pw+8,Y(p)+4)}
+ const lc=bars[Math.min(last,N-1)][4];tagAt(pw,Y(lc),lc.toFixed(2),'#f2c14e','#111');
+ if(S.mx>=0&&S.my<ph&&S.mx<pw){const p=hi-(S.my-12)/(ph-24)*(hi-lo);tagAt(pw,S.my,p.toFixed(2),'#2f3b57','#e6ebf5');}
+ // time axis
+ ctx.fillStyle='#0d1119';ctx.fillRect(0,ph,pw,AXB);ctx.strokeStyle='#253048';ctx.beginPath();ctx.moveTo(0,ph+.5);ctx.lineTo(pw,ph+.5);ctx.stroke();
+ ctx.font='11px Inter';let lastLx=-1e9;
+ for(let i=Math.max(1,i0);i<=i1;i++){const nd=bars[i][0].slice(0,10)!==bars[i-1][0].slice(0,10);const h=+bars[i][0].slice(11,13);
+  if(nd){if(X(i)-lastLx<78||bars[Math.min(i+3,N-1)][0].slice(0,10)!==bars[i][0].slice(0,10))continue;lastLx=X(i);ctx.fillStyle='#c9d2e3';ctx.font='600 11px Inter';ctx.fillText(dlabel(i),X(i)-S.bw/2+3,ph+18)}
+  else if(S.bw>=14&&h%6===0&&X(i)-lastLx>70){ctx.fillStyle='#6f7c94';ctx.font='11px JetBrains Mono';ctx.fillText(hhmm(i),X(i)-12,ph+18)}}
+ // legend
+ const li=hov>=0&&hov<N&&hov<=S.cut?hov:Math.min(last,N-1);const b=bars[li];const up=b[4]>=b[1];
+ lg.innerHTML=`<b>XAUUSD</b> · H1 · ${tfull(li)} UTC &nbsp; O <span style="color:${up?'#26a69a':'#ef5350'}">${b[1].toFixed(2)}</span> H <span style="color:${up?'#26a69a':'#ef5350'}">${b[2].toFixed(2)}</span> L <span style="color:${up?'#26a69a':'#ef5350'}">${b[3].toFixed(2)}</span> C <span style="color:${up?'#26a69a':'#ef5350'}">${b[4].toFixed(2)}</span>`;
+ // clock
+ const ci2=S.cut===Infinity?N-1:S.cut;document.getElementById('clock').textContent=(S.cut===Infinity?'Semua candle · ':'Replay · ')+tfull(Math.min(ci2,N-1))+' UTC';
+ const sl=document.getElementById('slider');sl.max=N-1;sl.value=Math.min(ci2,N-1);
+}
+function tagAt(x,y,txt,bg,fg){ctx.fillStyle=bg;rr(x+1,y-9,AXR-3,18,4);ctx.fill();ctx.fillStyle=fg;ctx.font='600 11px JetBrains Mono';ctx.fillText(txt,x+7,y+4)}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
+function clipR(i){return Math.min(i,S.cut)}
+function drawCtx(t,Y,full){const col=COLORS[t.m];const hl=S.hl===t.n;
+ const zone=(z,a)=>{const x0=X(z[2])-S.bw/2,x1=X(t.created)+S.bw/2;ctx.fillStyle=hexA(col,a);ctx.fillRect(x0,Y(z[0]),x1-x0,Y(z[1])-Y(z[0]));ctx.strokeStyle=hexA(col,.55);ctx.lineWidth=1;ctx.strokeRect(x0+.5,Y(z[0])+.5,x1-x0,Y(z[1])-Y(z[0]))};
+ if(t.zone)zone(t.zone,hl?.3:.09); if(t.zone2)zone(t.zone2,hl?.3:.09);
+ if(!full)return;
+ if(t.fib){const [lo,hi,i]=t.fib;const x0=X(i),x1=X(t.created)+S.bw*3;[[0,'1.0'],[.5,'0.5'],[.62,'0.62'],[.705,'0.705'],[.79,'0.79'],[1,'0']].forEach(([f,lb])=>{const p=t.side==='long'?hi-f*(hi-lo):lo+f*(hi-lo);ctx.strokeStyle=hexA(col,f===.705?.9:.4);ctx.setLineDash(f===.705?[]:[2,3]);ctx.beginPath();ctx.moveTo(x0,Y(p));ctx.lineTo(x1,Y(p));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=hexA(col,.8);ctx.font='10px JetBrains Mono';ctx.fillText(lb,x1+3,Y(p)+3)});
+  ctx.fillStyle=hexA(col,.08);const a=t.side==='long'?hi-.62*(hi-lo):lo+.62*(hi-lo),b=t.side==='long'?hi-.79*(hi-lo):lo+.79*(hi-lo);ctx.fillRect(x0,Y(Math.max(a,b)),x1-x0,Math.abs(Y(a)-Y(b)))}
+ if(t.sweep){const [i,ext,lvl]=t.sweep;const x=X(i);ctx.strokeStyle=hexA(col,.8);ctx.setLineDash([5,3]);ctx.beginPath();ctx.moveTo(x-S.bw*6,Y(lvl));ctx.lineTo(x+S.bw,Y(lvl));ctx.stroke();ctx.setLineDash([]);
+  const up=t.side==='long';ctx.fillStyle=col;ctx.beginPath();const yy=Y(ext)+(up?10:-10);ctx.moveTo(x,yy+(up?-5:5));ctx.lineTo(x-5,yy+(up?4:-4));ctx.lineTo(x+5,yy+(up?4:-4));ctx.fill();ctx.font='600 10px Inter';ctx.fillText(up?'SSL sweep':'BSL sweep',x-24,yy+(up?16:-9))}
+ if(t.brk){const [i0,i1,lvl,k]=t.brk;ctx.strokeStyle=hexA(col,.75);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(X(i0),Y(lvl));ctx.lineTo(X(i1),Y(lvl));ctx.stroke();ctx.fillStyle=hexA(col,.95);ctx.font='700 10px Inter';ctx.fillText(k,(X(i0)+X(i1))/2-12,Y(lvl)+(t.side==='long'?-4:12))}
+ if(t.level){const x0=X(t.created)-S.bw*16,x1=X(t.created)+S.bw;ctx.strokeStyle=hexA(col,.7);ctx.setLineDash([6,3]);ctx.beginPath();ctx.moveTo(x0,Y(t.level));ctx.lineTo(x1,Y(t.level));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=hexA(col,.9);ctx.font='600 10px Inter';ctx.fillText(t.m===9?(t.side==='long'?'PDL':'PDH'):t.m===13?(t.side==='long'?'Asian Low':'Asian High'):'Midnight Open',x0+2,Y(t.level)-4)}
+}
+function drawPos(t,Y){const col=COLORS[t.m];const hl=S.hl===t.n;
+ const start=t.created+1;
+ if(!t.filled||t.fill>start){const end=clipR(t.filled?t.fill:t.expire);if(end>=start-1){const x0=X(t.created)+S.bw/2,x1=X(end)+S.bw/2;ctx.strokeStyle=hexA(col,t.filled?.85:.5);ctx.lineWidth=1.3;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(x0,Y(t.entry));ctx.lineTo(x1,Y(t.entry));ctx.stroke();
+  if(!t.filled&&S.hl===t.n){ctx.strokeStyle='rgba(239,83,80,.35)';ctx.beginPath();ctx.moveTo(x0,Y(t.sl));ctx.lineTo(x1,Y(t.sl));ctx.stroke();ctx.strokeStyle='rgba(38,166,154,.35)';ctx.beginPath();ctx.moveTo(x0,Y(t.tp));ctx.lineTo(x1,Y(t.tp));ctx.stroke();
+  }
+  if(!t.filled&&t.expire<=S.cut&&(S.hl===t.n||x1-x0>90)){ctx.fillStyle='#6f7c94';ctx.font='10px Inter';ctx.fillText('tak terisi',x1+3,Y(t.entry)+3)}
+  ctx.setLineDash([])}}
+ if(!t.filled||t.fill>S.cut)return;
+ const e=clipR(t.exit);const x0=X(t.fill)-S.bw/2,x1=X(e)+S.bw/2,w=Math.max(x1-x0,S.bw);
+ ctx.fillStyle=`rgba(38,166,154,${hl?.32:.17})`;ctx.fillRect(x0,Y(Math.max(t.tp,t.entry)),w,Math.abs(Y(t.tp)-Y(t.entry)));
+ ctx.fillStyle=`rgba(239,83,80,${hl?.32:.17})`;ctx.fillRect(x0,Y(Math.max(t.sl,t.entry)),w,Math.abs(Y(t.sl)-Y(t.entry)));
+ ctx.lineWidth=1;ctx.strokeStyle='rgba(38,166,154,.8)';ctx.beginPath();ctx.moveTo(x0,Y(t.tp)+.5);ctx.lineTo(x0+w,Y(t.tp)+.5);ctx.stroke();
+ ctx.strokeStyle='rgba(239,83,80,.8)';ctx.beginPath();ctx.moveTo(x0,Y(t.sl)+.5);ctx.lineTo(x0+w,Y(t.sl)+.5);ctx.stroke();
+ ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,Y(t.fillpx));ctx.lineTo(x0+w,Y(t.fillpx));ctx.stroke();
+ if(hl){ctx.strokeStyle='#f2c14e';ctx.lineWidth=1.5;ctx.strokeRect(x0,Math.min(Y(t.tp),Y(t.sl)),w,Math.abs(Y(t.tp)-Y(t.sl)))}
+ if(hl||w>150){ctx.font='600 10px JetBrains Mono';ctx.fillStyle='rgba(95,211,198,.95)';ctx.fillText('TP '+t.tp.toFixed(2),x0+4,Y(t.tp)+(t.side==='long'?12:-4));ctx.fillStyle='rgba(255,138,135,.95)';ctx.fillText('SL '+t.sl.toFixed(2),x0+4,Y(t.sl)+(t.side==='long'?-4:12))}
+ hits.push({t,x0,x1:x0+w,y0:Math.min(Y(t.tp),Y(t.sl)),y1:Math.max(Y(t.tp),Y(t.sl))});
+ if(t.exit<=S.cut){const x=X(t.exit),y=Y(t.exitpx);const ok=t.r>0;ctx.fillStyle=t.res==='TIME'?'#f2c14e':ok?'#26a69a':'#ef5350';ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();ctx.fillStyle='#0b0e14';ctx.font='700 10px Inter';ctx.textAlign='center';ctx.fillText(t.res==='TIME'?'⏱':ok?'✓':'✗',x,y+3.5);ctx.textAlign='left';
+  ctx.font='700 11px JetBrains Mono';ctx.fillStyle=ok?'#5fd3c6':'#ff8a87';ctx.fillText(fmt(t.r)+'R',x+10,y+4)}
+}
+function drawBadges(VT,Y){const stack={};VT.forEach(t=>{const k=t.created+t.side;stack[k]=(stack[k]||0)+1;const s=stack[k]-1;const col=COLORS[t.m];
+ const b=bars[t.created];const long=t.side==='long';const x=X(t.created);const base=long?Y(b[3])+16:Y(b[2])-16;const y=base+(long?1:-1)*s*24;
+ const label=`M${t.m} #${t.n}`;ctx.font='700 11px JetBrains Mono';const tw=ctx.measureText(label).width+14;
+ ctx.strokeStyle=hexA(col,.7);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,long?Y(b[3])+2:Y(b[2])-2);ctx.lineTo(x,y+(long?-9:9));ctx.stroke();
+ ctx.globalAlpha=t.filled?1:.55;ctx.fillStyle=col;rr(x-tw/2,y-9,tw,18,6);ctx.fill();if(S.hl===t.n){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}
+ ctx.fillStyle='#0b0e14';ctx.textAlign='center';ctx.fillText(label,x,y+4);ctx.textAlign='left';ctx.globalAlpha=1;
+ ctx.fillStyle=long?'#26a69a':'#ef5350';ctx.font='700 10px Inter';ctx.fillText(long?'▲':'▼',x+tw/2+3,y+4);
+ hits.push({t,x0:x-tw/2,x1:x+tw/2,y0:y-9,y1:y+9,badge:true});});}
+function drawStruct(i0,i1,Y){ctx.font='600 9.5px Inter';
+ D.swings.forEach(([i,p,k,ka])=>{if(i<i0-2||i>i1+2||ka>S.cut)return;ctx.fillStyle=k==='H'?'rgba(239,83,80,.8)':'rgba(38,166,154,.8)';const x=X(i),y=Y(p)+(k==='H'?-6:10);ctx.beginPath();ctx.arc(x,Y(p)+(k==='H'?-3:3),2.4,0,7);ctx.fill();});
+ D.events.forEach(([a,b,lvl,k,side])=>{if(b<i0||a>i1||b>S.cut)return;ctx.strokeStyle=side==='bull'?'rgba(38,166,154,.55)':'rgba(239,83,80,.55)';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(X(a),Y(lvl));ctx.lineTo(X(b),Y(lvl));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=side==='bull'?'#5fd3c6':'#ff8a87';ctx.fillText(k,(X(a)+X(b))/2-10,Y(lvl)+(side==='bull'?-4:11))});}
+
+/* ---------- interaction ---------- */
+function showTip(h,ev){const t=h.t;const r=document.getElementById('cw').getBoundingClientRect();
+ tip.innerHTML=`<div class="h"><span class="mb" style="--mc:${COLORS[t.m]}">M${t.m}</span>#${t.n} · ${D.names[t.m]}</div>
+ <div style="color:var(--tx2);margin-bottom:6px">${t.note}</div><table>
+ <tr><td>Arah</td><td class="${t.side==='long'?'pos':'neg'}">${t.side==='long'?'▲ LONG':'▼ SHORT'}</td></tr>
+ <tr><td>Diketahui (close)</td><td>${tfull(t.created)}</td></tr>
+ <tr><td>Order</td><td>${t.market?'Market (open berikutnya)':'Limit, 12 candle'}</td></tr>
+ <tr><td style="color:#7aa2ff">Entry</td><td>${(t.filled?t.fillpx:t.entry).toFixed(2)}</td></tr>
+ <tr><td style="color:#ef5350">Stop Loss</td><td>${t.sl.toFixed(2)}</td></tr>
+ <tr><td style="color:#26a69a">Take Profit</td><td>${t.tp.toFixed(2)} (${t.tpk==='liquidity'?'liquidity':'2R'})</td></tr>
+ <tr><td>RR rencana</td><td>1 : ${t.rr}</td></tr>
+ <tr><td>Bias H4</td><td>${t.htf>0?'Bullish':t.htf<0?'Bearish':'Netral'}</td></tr>
+ ${t.filled?(t.exit<=S.cut?`<tr><td>Exit</td><td>${tfull(t.exit)}</td></tr><tr><td>Hasil</td><td class="${t.r>=0?'pos':'neg'}"><b>${RES[t.res]} · ${fmt(t.r)}R</b></td></tr>`:'<tr><td>Status</td><td>berjalan…</td></tr>'):'<tr><td>Status</td><td>limit tidak terisi</td></tr>'}
+ </table>`;
+ tip.style.display='block';let x=ev.clientX-r.left+16,y=ev.clientY-r.top+16;if(x+340>r.width)x=ev.clientX-r.left-350;if(y+300>r.height)y=Math.max(8,r.height-310);tip.style.left=x+'px';tip.style.top=y+'px';}
+let drag=null;
+sc.addEventListener('mousemove',e=>{const r=sc.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=e.clientY-r.top;
+ if(drag){sc.scrollLeft=drag.sl-(e.clientX-drag.x);return}
+ const h=[...hits].reverse().find(h=>S.mx>=h.x0&&S.mx<=h.x1&&S.my>=h.y0&&S.my<=h.y1&&(h.badge||true));
+ const hb=[...hits].reverse().find(h=>h.badge&&S.mx>=h.x0&&S.mx<=h.x1&&S.my>=h.y0&&S.my<=h.y1)||h;
+ if(hb){S.hl=hb.t.n;showTip(hb,e)}else{S.hl=null;tip.style.display='none'}
+ requestAnimationFrame(draw)});
+sc.addEventListener('mouseleave',()=>{S.mx=-1;S.hl=null;tip.style.display='none';drag=null;sc.classList.remove('drag');draw()});
+sc.addEventListener('mousedown',e=>{drag={x:e.clientX,sl:sc.scrollLeft};sc.classList.add('drag')});
+window.addEventListener('mouseup',()=>{drag=null;sc.classList.remove('drag')});
+sc.addEventListener('scroll',()=>requestAnimationFrame(draw));
+sc.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,e.clientX-sc.getBoundingClientRect().left)}},{passive:false});
+function zoom(f,ax){const pw=W-AXR;ax=ax??pw/2;const idx=(sc.scrollLeft+ax-PADL)/S.bw;S.bw=Math.max(4,Math.min(36,S.bw*f));sp.style.width=(N*S.bw+W*.35)+'px';sc.scrollLeft=idx*S.bw+PADL-ax;draw()}
+document.getElementById('zIn').onclick=()=>zoom(1.25);document.getElementById('zOut').onclick=()=>zoom(.8);
+function tog(id,key){const b=document.getElementById(id);b.onclick=()=>{S[key]=!S[key];b.classList.toggle('on',S[key]);draw()}}
+tog('tZones','zones');tog('tStruct','struct');tog('tUnf','unf');tog('tSess','sess');
+document.getElementById('chips').innerHTML=`<span class="chip on" style="--mc:#e6ebf5" data-m="all">Semua</span>`+Object.keys(COLORS).map(m=>`<span class="chip on" style="--mc:${COLORS[m]}" data-m="${m}" title="${D.names[m]}">M${m}</span>`).join('');
+document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{const m=ch.dataset.m;if(m==='all'){const allOn=S.on.size===13;S.on=allOn?new Set():new Set(Object.keys(COLORS).map(Number));}else{const n=+m;S.on.has(n)?S.on.delete(n):S.on.add(n)}
+ document.querySelectorAll('.chip').forEach(c=>{const mm=c.dataset.m;c.classList.toggle('on',mm==='all'?S.on.size===13:S.on.has(+mm))});draw()});
+// replay
+function follow(){const pw=W-AXR;const x=PADL+S.cut*S.bw;if(x-sc.scrollLeft>pw*.78||x<sc.scrollLeft)sc.scrollLeft=x-pw*.78}
+function play(){if(S.playing){stop();return}if(S.cut===Infinity||S.cut>=N-1)S.cut=D.sep_start-1;S.playing=true;const b=document.getElementById('bPlay');b.textContent='❚❚ Pause';
+ const tick=()=>{S.cut++;if(S.cut>=N-1){stop();return}follow();draw();S.timer=setTimeout(tick,+document.getElementById('speed').value)};tick()}
+function stop(){S.playing=false;clearTimeout(S.timer);document.getElementById('bPlay').textContent='▶ Replay'}
+document.getElementById('bPlay').onclick=play;
+document.getElementById('bAll').onclick=()=>{stop();S.cut=Infinity;draw()};
+document.getElementById('slider').oninput=e=>{stop();S.cut=+e.target.value;follow();draw()};
+// table → chart
+document.querySelectorAll('#ltab tr.row').forEach(tr=>tr.onclick=()=>{const t=trades.find(x=>x.n==tr.dataset.n);stop();S.cut=Infinity;S.on.add(t.m);if(!t.filled){S.unf=true;document.getElementById('tUnf').classList.add('on')}
+ document.querySelectorAll('.chip').forEach(c=>{const mm=c.dataset.m;c.classList.toggle('on',mm==='all'?S.on.size===13:S.on.has(+mm))});
+ document.getElementById('chart-sec').scrollIntoView({behavior:'smooth'});const pw=W-AXR;sc.scrollLeft=PADL+t.created*S.bw-pw*.4;S.hl=t.n;draw();setTimeout(()=>{S.hl=null;draw()},2500)});
+window.addEventListener('resize',resize);
+resize();sc.scrollLeft=PADL+(D.sep_start-12)*S.bw;draw();
+document.fonts&&document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

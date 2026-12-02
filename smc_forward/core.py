@@ -14,8 +14,9 @@ COST = 0.30          # round-trip spread+slippage in USD per oz (XAUUSD retail)
 
 
 def load(path: str) -> pd.DataFrame:
-    df = pd.read_csv(path, sep="\t")
-    df = df.rename(columns=str.lower)
+    # rows carry 7 fields (time, o, h, l, c, minutes, tick volume) under a 6-name header
+    df = pd.read_csv(path, sep="\t", header=None, skiprows=1,
+                     names=["time", "open", "high", "low", "close", "mins", "vol"])
     df["time"] = pd.to_datetime(df["time"])          # UTC
     df = df[["time", "open", "high", "low", "close"]].reset_index(drop=True)
     df["ny"] = df["time"] - pd.Timedelta(hours=4)     # New York (EDT, valid Jun–Oct)
